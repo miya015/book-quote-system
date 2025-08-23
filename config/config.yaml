@@ -1,0 +1,19 @@
+embedding:
+  model_env: SENTENCE_MODEL
+  local_path: "./models"     # ここに同名ディレクトリ/モデルがあれば優先ロード
+index:
+  ngram_n_env: NGRAM_N
+  hnsw:
+    space: cosine
+    ef_construction: 200
+    M: 16
+    ef_search: 64
+obsidian:
+  vault_env: OBSIDIAN_VAULT
+  file_env: OBSIDIAN_FILE
+paths:
+  data_root: "./data"
+  raw: "./data/raw"
+  ocr: "./data/ocr"
+  index: "./data/index"
+  embeddings: "./data/embeddings"

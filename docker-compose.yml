@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  quote:
+    build: .
+    image: book-quote-system:latest
+    container_name: book-quote-system
+    ports:
+      - "7860:7860"   # Streamlit UI
+      - "8000:8000"   # FastAPI
+    environment:
+      - SENTENCE_MODEL=${SENTENCE_MODEL}
+      - NGRAM_N=${NGRAM_N}
+      - OBSIDIAN_VAULT=${OBSIDIAN_VAULT}
+      - OBSIDIAN_FILE=${OBSIDIAN_FILE}
+      - HF_HOME=/root/.cache/huggingface
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./hf_cache:/root/.cache/huggingface
+      - ./config:/app/config
+    restart: unless-stopped
